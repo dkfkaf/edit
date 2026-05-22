@@ -26,6 +26,10 @@ struct Mac {
         }
     }
 
+
+    /*== 오퍼레이터 만들어두기
+    그냥 모든 오퍼레이터 다 만들어두기*/
+
     std::string toString() const {
         char buf[18];
         std::snprintf(buf, sizeof(buf),

@@ -15,6 +15,9 @@ static std::optional<int8_t> extract_rssi(uint32_t present,
     return static_cast<int8_t>(pktBuf[cursor]);
 }
 
+/*tag라는 구조체 만들기
+https://gitlab.com/gilgil/g/-/blob/main/src/net/pdu/gbeaconhdr.h?ref_type=heads*/
+
 static std::optional<std::string> extract_ssid(const uint8_t* tags, size_t tagsLen) {
     for (size_t i = 0; i + 2 <= tagsLen; ) {
         uint8_t num  = tags[i];
@@ -60,6 +63,7 @@ std::optional<ParsedFrame> parse_mgmt_frame(const uint8_t* data, size_t len) {
         default: return std::nullopt;
     }
 
+    /*작명 조금더 고민*/
     result.dst   = dot11.addr1;
     result.src   = dot11.addr2;
     result.bssid = dot11.addr3;

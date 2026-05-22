@@ -49,6 +49,8 @@ struct Dot11RadioTap {
     }
 };
 
+/*리시버, 전송자*/
+
 struct Dot11 {
     uint16_t frameControl;
     uint16_t duration;
@@ -59,6 +61,8 @@ struct Dot11 {
 
     uint8_t type()    const { return (frameControl >> 2) & 0x3; }
     uint8_t subtype() const { return (frameControl >> 4) & 0xF; }
+
+    /*비콘에서*/
 
     void setDst(const Mac& m) { addr1 = m; }
     void setSrc(const Mac& m) { addr2 = m; }
@@ -115,6 +119,7 @@ struct AssocResp {
 
 #pragma pack(pop)
 
+/*인라인 말구*/
 inline constexpr uint8_t DOT11_TYPE_MGMT = 0x00;
 
 inline constexpr uint8_t MGMT_SUBTYPE_ASSOC_REQ  = 0;
